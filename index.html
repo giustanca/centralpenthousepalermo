@@ -73,7 +73,7 @@ function colori(t){
    +':root:not([data-theme=night]){--red:#B3261E;--solidred:#B3261E;--green:#506835;--wine:#7E2248;--slate:#56626C;--honey:#B8861F}'
    +':root[data-theme=night]{--wine:#E18BB0;--slate:#AAB9C4;--honey:#E3B24C}'
    +'[data-acc=slate]{--acc:var(--slate)}[data-acc=honey]{--acc:var(--honey)}'
-   +'.welcome .lead{color:var(--terra)}</style>';
+   +'.home .lead,.welcome .lead{color:var(--terra)!important}</style>';
   return t.replace('</head>',()=>css+'</head>');
 }
 function show(htmlText){
