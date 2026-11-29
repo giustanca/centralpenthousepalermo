@@ -59,8 +59,25 @@ async function open(keyBytes){
   const ds=new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip')));
   return await ds.text();
 }
+/* colori delle sezioni come nel PDF v40, applicati all'apertura */
+function colori(t){
+  [["id:'around',n:'05',acc:'ochre'","id:'around',n:'05',acc:'slate'"],
+   ["id:'sights',n:'07',acc:'terra'","id:'sights',n:'07',acc:'honey'"],
+   ["id:'arrivederci',n:'10',acc:'ochre'","id:'arrivederci',n:'10',acc:'terra'"],
+   ["{id:'around',acc:'ochre'","{id:'around',acc:'slate'"],
+   ["{id:'sights',acc:'terra'","{id:'sights',acc:'honey'"],
+   ["item('home','01','blue',","item('home','01','terra',"],
+   ["data-acc=\"${s?s.acc:'blue'}\"","data-acc=\"${s?s.acc:'terra'}\""]
+  ].forEach(([a,b])=>{t=t.split(a).join(b)});
+  const css='<style id="hb-colori">'
+   +':root:not([data-theme=night]){--red:#B3261E;--solidred:#B3261E;--green:#506835;--wine:#7E2248;--slate:#56626C;--honey:#B8861F}'
+   +':root[data-theme=night]{--wine:#E18BB0;--slate:#AAB9C4;--honey:#E3B24C}'
+   +'[data-acc=slate]{--acc:var(--slate)}[data-acc=honey]{--acc:var(--honey)}'
+   +'.welcome .lead{color:var(--terra)}</style>';
+  return t.replace('</head>',()=>css+'</head>');
+}
 function show(htmlText){
-  document.open();document.write(htmlText);document.close();
+  document.open();document.write(colori(htmlText));document.close();
 }
 function readHash(){
   const h=location.hash.replace(/^#/,'');
