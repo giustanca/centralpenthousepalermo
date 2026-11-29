@@ -96,8 +96,13 @@ function puntiMappa(){
     }
   }catch(e){}
 }
+/* icona "Kalsa e lungomare": stesso disegno del PDF */
+function iconaKalsa(){
+  try{ICONS.fortwaves='<g stroke-width="2.3"><path d="M4 14.8V4h3.2v3.4h3.2V4h3.2v3.4h3.2V4H20v10.8Z"/><path d="M10.2 14.8v-2.2c0-2 3.6-2 3.6 0v2.2"/><path d="M2.5 20.2c1.5-1.8 3.5-1.8 4.75 0s3.25 1.8 4.75 0 3.5-1.8 4.75 0 3.25 1.8 4.75 0"/></g>'}catch(e){}
+}
 function mappa(t){
-  return t.replace(/function mkIcon\s*\(/,m=>'('+puntiMappa+')();\n'+m);
+  return t.replace(/(\['kalsa',')\w+(',tr\()/,'$1fortwaves$2')
+    .replace(/function mkIcon\s*\(/,m=>'('+iconaKalsa+')();\n('+puntiMappa+')();\n'+m);
 }
 function show(htmlText){
   document.open();document.write(mappa(colori(htmlText)));document.close();
