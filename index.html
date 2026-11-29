@@ -61,18 +61,25 @@ async function open(keyBytes){
 }
 /* colori delle sezioni come nel PDF v40, applicati all'apertura */
 function colori(t){
-  [["id:'around',n:'05',acc:'ochre'","id:'around',n:'05',acc:'slate'"],
-   ["id:'sights',n:'07',acc:'terra'","id:'sights',n:'07',acc:'honey'"],
-   ["id:'arrivederci',n:'10',acc:'ochre'","id:'arrivederci',n:'10',acc:'terra'"],
-   ["{id:'around',acc:'ochre'","{id:'around',acc:'slate'"],
-   ["{id:'sights',acc:'terra'","{id:'sights',acc:'honey'"],
-   ["item('home','01','blue',","item('home','01','terra',"],
-   ["data-acc=\"${s?s.acc:'blue'}\"","data-acc=\"${s?s.acc:'terra'}\""]
-  ].forEach(([a,b])=>{t=t.split(a).join(b)});
+  /* sezione (o categoria della mappa) -> numero del colore */
+  const M={contacts:'02',transport:'03',apartment:'04',around:'05','eat-drink':'06',sights:'07','off-the-beaten-track':'08','day-trips':'09',arrivederci:'10'};
+  const MAPPA={home:'04',offbeat:'08',daytrips:'09',restaurant:'06',streetfood:'06',drinks:'06'};
+  Object.entries({...M,...MAPPA}).forEach(([id,n])=>{
+    t=t.replace(new RegExp("(\\{\\s*id:\\s*'"+id+"'\\s*,[^{}]{0,60}?\\bacc:\\s*')[a-z0-9-]+(')",'g'),'$1hb'+n+'$2');
+  });
+  t=t.replace(/(item\('home','01',')[a-z0-9-]+(')/,'$1hb01$2').replace(/s\?s\.acc:'[a-z0-9-]+'/g,"s?s.acc:'hb01'");
+  const giorno='#C2542D #B3261E #506835 #1F5A73 #56626C #7E2248 #B8861F #7A5238 #215878 #C2542D'.split(' ');
+  const notte='#E58A66 #E8837A #A5C283 #7DBAD4 #AAB9C4 #E18BB0 #E3B24C #C99B7A #66A8CC #E58A66'.split(' ');
+  const num=i=>String(i+1).padStart(2,'0');
+  const vars=l=>l.map((c,i)=>'--hb'+num(i)+':'+c).join(';');
+  const per=(attr,id,n)=>'['+attr+'="'+id+'"]{--acc:var(--hb'+n+')!important}';
   const css='<style id="hb-colori">'
-   +':root:not([data-theme=night]){--red:#B3261E;--solidred:#B3261E;--green:#506835;--wine:#7E2248;--slate:#56626C;--honey:#B8861F}'
-   +':root[data-theme=night]{--wine:#E18BB0;--slate:#AAB9C4;--honey:#E3B24C}'
-   +'[data-acc=slate]{--acc:var(--slate)}[data-acc=honey]{--acc:var(--honey)}'
+   +':root:not([data-theme=night]){'+vars(giorno)+';--blue:#1F5A73;--red:#B3261E;--solidred:#B3261E;--green:#506835;--wine:#7E2248}'
+   +':root[data-theme=night]{'+vars(notte)+';--blue:#7DBAD4;--wine:#E18BB0}'
+   +giorno.map((c,i)=>'[data-acc=hb'+num(i)+']{--acc:var(--hb'+num(i)+')}').join('')
+   +Object.entries({home:'01',...M}).map(([id,n])=>per('data-go',id,n)+per('data-page',id,n)).join('')
+   +Object.entries({...M,...MAPPA}).map(([id,n])=>per('data-mcat',id,n)).join('')
+   +'[data-page=apartment]{--blue:var(--hb04)}'
    +'.home .lead,.welcome .lead{color:var(--terra)!important}</style>';
   return t.replace('</head>',()=>css+'</head>');
 }
