@@ -83,8 +83,24 @@ function colori(t){
    +'.home .lead,.welcome .lead{color:var(--terra)!important}</style>';
   return t.replace('</head>',()=>css+'</head>');
 }
+/* mappa: simbolo P ai parcheggi e Stazione Centrale (treno per Cefalù) tra le gite */
+function puntiMappa(){
+  try{
+    ICONS.parkingp='<path stroke-width="3.2" d="M8 20.5v-17h5.2a5.1 5.1 0 0 1 0 10.2H8"/>';
+    if(SUB.parking)SUB.parking[2]='parkingp';
+    const st=POIS.find(p=>p.id==='centrale');
+    if(st&&!POIS.some(p=>p.c==='daytrips'&&p.s==='train')){
+      const en='Central Station · train to Cefalù';
+      try{ES[en]='Estación Central · tren a Cefalù';FR[en]='Gare centrale · train pour Cefalù';DE[en]='Hauptbahnhof · Zug nach Cefalù'}catch(e){}
+      POIS.push({...st,id:'centrale-cefalu',c:'daytrips',s:'train',en,it:'Stazione Centrale · treno per Cefalù',ll:[st.ll[0]-0.00025,st.ll[1]+0.0004],img:null,tg:[],tel:[]});
+    }
+  }catch(e){}
+}
+function mappa(t){
+  return t.replace(/function mkIcon\s*\(/,m=>'('+puntiMappa+')();\n'+m);
+}
 function show(htmlText){
-  document.open();document.write(colori(htmlText));document.close();
+  document.open();document.write(mappa(colori(htmlText)));document.close();
 }
 function readHash(){
   const h=location.hash.replace(/^#/,'');
