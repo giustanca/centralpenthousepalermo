@@ -104,8 +104,19 @@ function mappa(t){
   return t.replace(/(\['kalsa',')\w+(',tr\()/,'$1fortwaves$2')
     .replace(/function mkIcon\s*\(/,m=>'('+iconaKalsa+')();\n('+puntiMappa+')();\n'+m);
 }
+/* Day Trips: schede separate da sfondo crema, ombra e più spazio */
+function gite(t){
+  const css='<style id="hb-gite">@media screen{'
+   +'.cgrid.tgrid{background:var(--panel);margin-left:-16px;margin-right:-16px;padding:16px 16px 20px;row-gap:0}'
+   +'.cgrid.tgrid>.card.trip{margin:0 0 32px;box-shadow:0 8px 22px rgba(43,38,34,.16)}'
+   +'.cgrid.tgrid>.card.trip:last-child{margin-bottom:0}'
+   +':root[data-theme=night] .cgrid.tgrid>.card.trip{box-shadow:0 8px 24px rgba(0,0,0,.6)}'
+   +'@media (max-width:699px){.cgrid.tgrid{margin-top:-10px}}'
+   +'@media (min-width:700px){.cgrid.tgrid{border-radius:18px}}}</style>';
+  return t.replace('</head>',()=>css+'</head>');
+}
 function show(htmlText){
-  document.open();document.write(mappa(colori(htmlText)));document.close();
+  document.open();document.write(gite(mappa(colori(htmlText))));document.close();
 }
 function readHash(){
   const h=location.hash.replace(/^#/,'');
