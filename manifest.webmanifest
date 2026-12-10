@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Housebook – Central Penthouse at Teatro Massimo",
+  "short_name": "Housebook",
+  "description": "Some useful information and tips for your stay in Palermo",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7EFDF",
+  "theme_color": "#F7EFDF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
